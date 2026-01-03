@@ -6,11 +6,13 @@ import '../models/checklist_item.dart';
 class ChecklistScreen extends StatefulWidget {
   final String type;
   final String position;
+  final String? otherPosition;
 
   const ChecklistScreen({
     super.key,
     required this.type,
     required this.position,
+    this.otherPosition,
   });
 
   @override
@@ -229,6 +231,13 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
 
   int get completedItems => checklistItems.where((item) => item.checked).length;
 
+  String get positionTitle {
+    if (widget.otherPosition != null && widget.otherPosition!.isNotEmpty) {
+      return '${widget.type} - ${widget.position} + ${widget.otherPosition}';
+    }
+    return '${widget.type} - ${widget.position}';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -240,7 +249,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '${widget.type} - ${widget.position}',
+              positionTitle,
               style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w600,

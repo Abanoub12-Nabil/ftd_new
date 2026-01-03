@@ -14,6 +14,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   String? selectedType;
   String? selectedPosition;
+  String? selectedOtherPosition;
 
   Widget _buildPdfButton({
     required String title,
@@ -242,6 +243,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     setState(() {
                       selectedType = val;
                       selectedPosition = null;
+                      selectedOtherPosition = null;
                     });
                   },
                 ),
@@ -319,6 +321,82 @@ class _HomeScreenState extends State<HomeScreen> {
                             .toList(),
                   onChanged: (val) {
                     setState(() => selectedPosition = val);
+                  },
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
+              // TAKE OTHER POSITION Dropdown
+              Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 10,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: DropdownButtonFormField<String>(
+                  decoration: InputDecoration(
+                    labelText: 'Take other position',
+                    labelStyle: const TextStyle(
+                      color: CupertinoColors.secondaryLabel,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    prefixIcon: Icon(
+                      CupertinoIcons.person_2_fill,
+                      color: Colors.indigo[700],
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
+                    filled: true,
+                    fillColor: Colors.white,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
+                  ),
+                  initialValue: selectedOtherPosition,
+                  items: selectedType == null
+                      ? []
+                      : aircraftData[selectedType]!
+                            .map(
+                              (pos) => DropdownMenuItem(
+                                value: pos,
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      pos,
+                                      style: TextStyle(
+                                        color: restrictedPositions.contains(pos)
+                                            ? Colors.red[700]
+                                            : CupertinoColors.label,
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 16,
+                                      ),
+                                    ),
+                                    if (restrictedPositions.contains(pos)) ...[
+                                      const SizedBox(width: 8),
+                                      Icon(
+                                        CupertinoIcons
+                                            .exclamationmark_triangle_fill,
+                                        color: Colors.red[700],
+                                        size: 20,
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            )
+                            .toList(),
+                  onChanged: (val) {
+                    setState(() => selectedOtherPosition = val);
                   },
                 ),
               ),
